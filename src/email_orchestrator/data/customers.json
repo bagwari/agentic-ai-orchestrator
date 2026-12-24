@@ -1,0 +1,7 @@
+{
+  "priya.sharma@example.com": {"customer_id": "C-001", "name": "Priya Sharma", "segment": "retail"},
+  "rahul.verma@example.com":  {"customer_id": "C-002", "name": "Rahul Verma",  "segment": "retail"},
+  "anita.desai@example.com":  {"customer_id": "C-003", "name": "Anita Desai",  "segment": "retail"},
+  "vikram.rao@example.com":   {"customer_id": "C-004", "name": "Vikram Rao",   "segment": "retail"},
+  "meera.iyer@example.com":   {"customer_id": "C-005", "name": "Meera Iyer",   "segment": "hni"}
+}

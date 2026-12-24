@@ -1,0 +1,95 @@
+{
+  "_comment": "Approved tool metadata (the 'Configuration DB' in the diagram). Only tools listed here AND enabled can ever run.",
+  "tools": [
+    {
+      "name": "get_health_claim_status",
+      "description": "Status of a health insurance claim (cashless or reimbursement)",
+      "enabled": true,
+      "allowed_intents": ["HEALTH_CLAIM_STATUS"],
+      "params": {"claim_number": {"type": "string", "required": true, "pattern": "^CLM-\\d{6}$"}},
+      "requires_ownership": true,
+      "claim_type": "health",
+      "risk": "low"
+    },
+    {
+      "name": "get_motor_claim_status",
+      "description": "Status of a motor insurance claim, surveyor and garage details",
+      "enabled": true,
+      "allowed_intents": ["MOTOR_CLAIM_STATUS"],
+      "params": {"claim_number": {"type": "string", "required": true, "pattern": "^CLM-\\d{6}$"}},
+      "requires_ownership": true,
+      "claim_type": "motor",
+      "risk": "low"
+    },
+    {
+      "name": "send_policy_document",
+      "description": "Email a policy document to the registered address",
+      "enabled": true,
+      "allowed_intents": ["DOCUMENT_DOWNLOAD"],
+      "params": {
+        "policy_number": {"type": "string", "required": true, "pattern": "^(HLT|MOT)-\\d{6}$"},
+        "document_type": {"type": "string", "required": true,
+                          "enum": ["policy_schedule", "tax_certificate_80d", "ncb_certificate", "renewal_notice"]}
+      },
+      "requires_ownership": true,
+      "risk": "low"
+    },
+    {
+      "name": "get_renewal_quote",
+      "description": "Renewal premium and payment link for an active policy",
+      "enabled": true,
+      "allowed_intents": ["POLICY_RENEWAL"],
+      "params": {"policy_number": {"type": "string", "required": true, "pattern": "^(HLT|MOT)-\\d{6}$"}},
+      "requires_ownership": true,
+      "risk": "low"
+    },
+    {
+      "name": "get_premium_payment_status",
+      "description": "Whether the last premium payment was received",
+      "enabled": true,
+      "allowed_intents": ["PREMIUM_PAYMENT_STATUS"],
+      "params": {"policy_number": {"type": "string", "required": true, "pattern": "^(HLT|MOT)-\\d{6}$"}},
+      "requires_ownership": true,
+      "risk": "low"
+    },
+    {
+      "name": "update_contact_email",
+      "description": "Change the registered email (applies after verification)",
+      "enabled": true,
+      "allowed_intents": ["CONTACT_DETAILS_UPDATE"],
+      "params": {
+        "policy_number": {"type": "string", "required": true, "pattern": "^(HLT|MOT)-\\d{6}$"},
+        "new_email": {"type": "string", "required": true, "pattern": "^[^@\\s]+@[^@\\s]+\\.[a-z]{2,}$"}
+      },
+      "requires_ownership": true,
+      "risk": "medium"
+    },
+    {
+      "name": "send_portal_password_reset",
+      "description": "Email a customer-portal password reset link",
+      "enabled": true,
+      "allowed_intents": ["PORTAL_LOGIN_ISSUE"],
+      "params": {"email": {"type": "string", "required": true, "pattern": "^[^@\\s]+@[^@\\s]+$"}},
+      "requires_registered_customer": true,
+      "risk": "medium"
+    },
+    {
+      "name": "update_nominee",
+      "description": "Disabled: nominee changes need KYC documents and a signed form",
+      "enabled": false,
+      "allowed_intents": ["NOMINEE_UPDATE"],
+      "params": {"policy_number": {"type": "string", "required": true, "pattern": "^(HLT|MOT)-\\d{6}$"}},
+      "requires_ownership": true,
+      "risk": "high"
+    },
+    {
+      "name": "cancel_policy",
+      "description": "Disabled: cancellations and refunds are handled by the retention team",
+      "enabled": false,
+      "allowed_intents": ["POLICY_CANCELLATION"],
+      "params": {"policy_number": {"type": "string", "required": true, "pattern": "^(HLT|MOT)-\\d{6}$"}},
+      "requires_ownership": true,
+      "risk": "high"
+    }
+  ]
+}
